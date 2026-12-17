@@ -34,6 +34,14 @@ const FALLBACK_INTRO =
 
 const FALLBACK_ANSWERS_EN = [
   {
+    keywords: ["clinicmaster"],
+    text: "Gagan led frontend architecture for ClinicMaster. He built a reusable library of 40+ components, structured state with Redux and TypeScript, and enabled per-franchise PWA theming. The component library helped cut feature delivery time by 50%.",
+  },
+  {
+    keywords: ["load time"],
+    text: "On the aerospace platform, Gagan used profiling, code splitting, and lazy loading to bring p75 LCP from 2.9 s to 1.4 s. In a separate SAP migration, parallelizing independent API calls cut initial load from 6.1 s to 1.9 s.",
+  },
+  {
     keywords: ["strongest", "strength", "best at", "good at", "skill"],
     text:
       "Gagan's strongest edge is turning messy, large-scale frontends into " +
@@ -111,6 +119,18 @@ const FALLBACK_DEFAULT =
 
 const FALLBACK_ANSWERS_FR = [
   {
+    keywords: ["clinicmaster"],
+    text: "Gagan a dirigé l’architecture front-end de ClinicMaster : bibliothèque de plus de 40 composants réutilisables, gestion de l’état avec Redux et TypeScript, et personnalisation de la PWA par franchise. La bibliothèque a contribué à réduire de 50 % le délai de livraison des fonctionnalités.",
+  },
+  {
+    keywords: ["temps de chargement"],
+    text: "Sur la plateforme aérospatiale, le profilage, le fractionnement du code et le chargement différé ont fait passer le LCP p75 de 2,9 s à 1,4 s. Lors d’une migration distincte chez SAP, la parallélisation des appels API a réduit le chargement initial de 6,1 s à 1,9 s.",
+  },
+  {
+    keywords: ["équipes front-end"],
+    text: "Gagan a dirigé une équipe de huit ingénieurs lors d’une migration vers React chez SAP. Son rôle a combiné les décisions d’architecture, la revue de code et l’accompagnement des ingénieurs.",
+  },
+  {
     keywords: ["force", "fort", "compétence", "competence", "meilleur"],
     text: "La grande force de Gagan est de transformer des frontends complexes à grande échelle en systèmes rapides et maintenables. Il combine performance web, systèmes de design et leadership technique, tout en restant très proche du code.",
   },
@@ -149,9 +169,9 @@ const FALLBACK_DEFAULT_FR =
 
 /** Suggested-question chips shown above the input. */
 const SUGGESTIONS = [
-  "What's Gagan's strongest skill?",
-  "Tell me about the SAP work",
-  "Is he a fit for a Lead Frontend role?",
+  "What did Gagan own on ClinicMaster?",
+  "How did he improve load time?",
+  "How does he lead frontend teams?",
 ];
 
 /* ------------------------------------------------------------------ *
@@ -179,9 +199,9 @@ const UI_STRINGS = {
     greeting:
       "Bonjour ! Je suis l'assistant du portfolio de Gagan. Posez-moi des questions sur ses compétences, son travail chez SAP et dans l'aérospatiale, ou son adéquation à un poste de responsable frontend.",
     chips: [
-      "Quelle est la plus grande force de Gagan ?",
-      "Parlez-moi du travail chez SAP",
-      "Est-il fait pour un poste de responsable frontend ?",
+      "Quelles étaient les responsabilités de Gagan sur ClinicMaster ?",
+      "Comment a-t-il réduit les temps de chargement ?",
+      "Comment dirige-t-il les équipes front-end ?",
     ],
   },
 };
@@ -234,7 +254,7 @@ const CSS = `
   border: 1px solid var(--_border);
   border-radius: 14px;
   overflow: hidden;
-  font-family: var(--font-body, 'Montserrat', system-ui, sans-serif);
+  font-family: var(--font-body, system-ui), sans-serif;
 }
 .aichat *, .aichat *::before, .aichat *::after { box-sizing: border-box; }
 
@@ -253,7 +273,7 @@ const CSS = `
   flex: 0 0 auto;
 }
 .aichat__title {
-  font-family: var(--font-display, inherit);
+  font-family: var(--font-body, system-ui), sans-serif;
   font-weight: 900;
   font-size: 14px;
   letter-spacing: 0.2px;
@@ -336,7 +356,8 @@ const CSS = `
   color: var(--_ink);
   background: var(--_bg2);
   border: 1px solid var(--_border);
-  border-radius: 999px;
+  min-height: var(--control-height, 44px);
+  border-radius: var(--control-radius, 12px);
   padding: 6px 11px;
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s, transform 0.08s;
@@ -360,7 +381,8 @@ const CSS = `
   color: var(--_ink);
   background: var(--_bg2);
   border: 1px solid var(--_border);
-  border-radius: 10px;
+  min-height: var(--control-height, 44px);
+  border-radius: var(--control-radius, 12px);
   padding: 10px 12px;
   outline: none;
   transition: border-color 0.15s;
@@ -377,7 +399,8 @@ const CSS = `
   color: #fff;
   background: var(--_accent);
   border: none;
-  border-radius: 10px;
+  min-height: var(--control-height, 44px);
+  border-radius: var(--control-radius, 12px);
   padding: 0 16px;
   cursor: pointer;
   transition: filter 0.15s, transform 0.08s;
@@ -385,6 +408,14 @@ const CSS = `
 .aichat__send:hover { filter: brightness(1.1); }
 .aichat__send:active { transform: translateY(1px); }
 .aichat__send:disabled { opacity: 0.5; cursor: default; filter: none; }
+.aichat__input:focus-visible, .aichat__chip:focus-visible, .aichat__send:focus-visible {
+  outline: 2px solid var(--_accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aichat__chip, .aichat__input, .aichat__send { transition: none; }
+  .aichat__chip:active, .aichat__send:active { transform: none; }
+}
 
 /* Visually-hidden but screen-reader accessible label */
 .aichat__sr-only {

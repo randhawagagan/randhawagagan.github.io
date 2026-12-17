@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gagan Randhawa — Frontend Architect & AI Product Builder</title>
-  <meta name="description" content="Gagan Randhawa — Senior frontend engineer and architect with 12+ years building enterprise web products. Angular, React, TypeScript. Now building AI-powered products end-to-end." />
+  <meta name="description" content="Gagan Randhawa, frontend architect in Montréal. 12+ years across SAP, ClinicMaster and aerospace. I lead Angular and React teams and build AI products." />
   <meta name="author" content="Gagan Randhawa" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
   <link rel="canonical" href="https://gaganrandhawa.me/" />
   <meta name="robots" content="index, follow" />
@@ -17,10 +18,11 @@
   <!-- Open Graph -->
   <meta property="og:site_name" content="Gagan Randhawa" />
   <meta property="og:title" content="Gagan Randhawa — Frontend Architect & AI Product Builder" />
-  <meta property="og:description" content="12+ years building enterprise frontends at SAP and in aerospace. Leading Angular/React teams, obsessed with performance and design systems. Now building AI-powered products." />
+  <meta property="og:description" content="Gagan Randhawa, frontend architect in Montréal. 12+ years across SAP, ClinicMaster and aerospace. I lead Angular and React teams and build AI products." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gaganrandhawa.me/" />
-  <meta property="og:image" content="https://gaganrandhawa.me/og-cover.png?v=2" />
+  <meta property="og:image" content="https://gaganrandhawa.me/og-cover.png?v=3" />
+  <meta property="og:image:alt" content="Gagan Randhawa — I architect frontends. I build AI products." />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_CA" />
@@ -28,8 +30,8 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Gagan Randhawa — Frontend Architect & AI Product Builder" />
-  <meta name="twitter:description" content="12+ years building enterprise frontends. Now building AI-powered products, end-to-end." />
-  <meta name="twitter:image" content="https://gaganrandhawa.me/og-cover.png?v=2" />
+  <meta name="twitter:description" content="Gagan Randhawa, frontend architect in Montréal. 12+ years across SAP, ClinicMaster and aerospace. I lead Angular and React teams and build AI products." />
+  <meta name="twitter:image" content="https://gaganrandhawa.me/og-cover.png?v=3" />
 
   <!-- Resolve the saved/system theme before CSS paints to prevent a flash. -->
   <script>
@@ -69,31 +71,39 @@
   <nav class="nav">
     <div class="nav-inner">
       <a class="brand" href="#top">
-        <span class="glyph">GR</span>
+        <svg class="glyph" id="gr-mark" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 9A12 12 0 1 0 23 26V18H14"/>
+          <path d="M28 30V6H36A7 7 0 0 1 36 20H28M34 20L43 30"/>
+          <path class="thread" d="M4 25C9 35 23 34 28 20S39 2 43 11"/>
+        </svg>
         <span>Gagan&nbsp;Randhawa</span>
       </a>
       <div class="nav-links" id="primary-nav">
         <a href="#work" data-i18n="nav.work">Work</a>
         <a href="#flagship" data-i18n="nav.building">Building</a>
         <a href="#approach" data-i18n="nav.approach">Approach</a>
-        <a class="nav-ai" href="#ask"><span class="nav-ai-dot" aria-hidden="true"></span><span data-i18n="nav.askAi">Ask my AI</span></a>
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#resume" data-i18n="nav.resume">Résumé</a>
         <a class="mobile-contact-link" href="#contact" data-i18n="nav.contact">Contact</a>
       </div>
       <div class="nav-actions">
-        <a class="btn btn-ghost nav-contact" href="#contact" data-i18n="nav.contact">Contact</a>
+        <a class="nav-ai" href="#ask">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ai-sparkle" d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 3M19 0Q20 5 24 5Q20 6 19 10Q18 6 14 5Q18 5 19 0"/></svg>
+          <span data-i18n="nav.askAi">Ask my AI</span>
+        </a>
+        <a class="btn btn-primary nav-contact" href="#contact"><span data-i18n="nav.contact">Contact</span></a>
         <button class="icon-btn lang-toggle" id="lang-toggle" aria-label="Passer au français" title="Passer au français"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></svg><span>FR</span></button>
-        <button class="icon-btn" id="theme-toggle" aria-label="Use light theme" title="Use light theme" aria-pressed="true">
+        <button class="icon-btn" id="theme-toggle" aria-label="Use light theme" title="Use light theme">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18"/><path d="M3 15h18"/></svg></button>
       </div>
     </div>
   </nav>
 
   <main id="main-content">
+  <p class="wrap local-preview-note">Open the <a id="local-preview-link" href="http://127.0.0.1:8842/index.html">local web preview</a> to see the animated hero and use Ask my AI.</p>
   <!-- ================= HERO ================= -->
   <header class="hero" id="top">
     <div class="hero-canvas-wrap" id="hero-canvas-wrap" aria-hidden="true">
@@ -101,16 +111,13 @@
     </div>
     <div class="wrap hero-content">
       <p class="eyebrow" data-i18n="hero.eyebrow">Frontend Architect · AI Product Builder · Montréal, QC</p>
-      <h1 data-i18n="hero.h1">Enterprise-grade frontends, now pointed at <span class="lit">AI products</span>.</h1>
-      <p class="sub" data-i18n="hero.sub">
-        I'm Gagan — a senior frontend engineer and architect with 12+ years building
-        web products at SAP and in aerospace. I lead Angular &amp; React teams, obsess over
-        performance and design systems, and I build AI-powered products end-to-end.
-      </p>
+      <h1 data-i18n="hero.h1"><span>I architect frontends.</span> <span>I build <span class="lit">AI products</span>.</span></h1>
+      <p class="sub" data-i18n="hero.sub">I’m Gagan, a frontend architect with 12+ years of experience. I’ve built enterprise software at <a href="#sap">SAP</a>, the frontend for <a href="#clinicmaster">ClinicMaster</a>, and tools for <a href="#aerospace">aerospace teams</a>. Today, I lead <strong>Angular</strong> and <strong>React</strong> teams and take AI products from idea to production.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#work" data-i18n="hero.ctaPrimary">See the work →</a>
-        <a class="btn btn-ghost btn-ai" href="#ask"><span class="ai-spark" aria-hidden="true">✦</span><span data-i18n="hero.ctaGhost">Meet my portfolio AI</span><span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="#work"><span data-i18n="hero.ctaPrimary">View my work</span><span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-ai" href="#ask"><svg class="ai-spark" viewBox="0 0 24 24" aria-hidden="true"><use href="#ai-sparkle"/></svg><span data-i18n="hero.ctaGhost">Ask my AI</span><span aria-hidden="true">→</span></a>
       </div>
+      <div class="hero-sectors" data-i18n="hero.sectors"><span><b>12+</b> years</span><span>Healthcare</span><span>Aerospace</span><span>Enterprise SaaS</span></div>
     </div>
     <div class="hero-scroll" data-i18n="hero.scroll">Scroll</div>
   </header>
@@ -138,37 +145,45 @@
 
       <div class="work-list">
         <!-- Case 1 — ClinicMaster (flagship) -->
-        <article class="case case-feature reveal">
+        <article id="clinicmaster" class="case case-feature reveal">
           <div>
             <div class="case-index" data-i18n="case1.index">01 — 2022–present · Adda Tech, Montréal</div>
             <h3 data-i18n="case1.title">ClinicMaster — Healthcare SaaS</h3>
             <div class="role" data-i18n="case1.role">Team Lead · Frontend Architecture</div>
+            <p data-i18n="case1.lead">A healthcare platform for multi-location clinic networks.</p>
+            <div class="case-metric case-result"><span class="m-val"><em>−50</em>%</span><span class="m-lbl" data-i18n="case1.m1">feature delivery time with a 40+ component design-system library</span></div>
+            <details class="case-details"><summary data-i18n="work.details">Implementation details</summary>
             <p data-i18n="case1.desc">Adda Tech's flagship: a cloud platform running scheduling, charting, billing, and analytics for multi-location clinic networks (physio, mental health, sleep, aesthetics). I built the front-end architecture — a reusable component library, Redux + TypeScript state, and per-franchise PWA theming — for a SOC&nbsp;2 / HIPAA / Québec&nbsp;Law&nbsp;25-compliant product on Azure.</p>
             <div class="tags"><span>Angular</span><span>React</span><span>TypeScript</span><span>Redux</span><span>PWA</span><span>Design System</span><span>Azure</span></div>
+            </details>
           </div>
           <div class="case-side">
-          <div class="case-visual visual-clinic" aria-hidden="true">
-            <div class="visual-bar"><i></i><i></i><i></i><span>ClinicMaster</span></div>
-            <div class="clinic-grid">
-              <div class="clinic-nav"><b>CM</b><span></span><span></span><span></span><span></span></div>
-              <div class="clinic-main"><div class="clinic-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="clinic-row"><span></span><span></span><span></span></div></div>
+          <figure class="clinic-architecture">
+            <figcaption data-i18n="case1.arch">Frontend architecture</figcaption>
+            <div class="architecture-node"><strong data-i18n="case1.components">Shared component library</strong><span data-i18n="case1.componentsNote">40+ reusable components</span></div>
+            <div class="architecture-branch">
+              <div class="architecture-node"><strong data-i18n="case1.workspace">Clinic workspace</strong><span data-i18n="case1.workspaceNote">Scheduling, charting &amp; billing</span></div>
+              <div class="architecture-node"><strong data-i18n="case1.portal">Patient portal</strong><span data-i18n="case1.portalNote">PWA themed per franchise</span></div>
             </div>
-          </div>
+          </figure>
           <div class="case-metrics">
-            <div class="case-metric"><span class="m-val"><em>−50</em>%</span><span class="m-lbl" data-i18n="case1.m1">feature delivery time with a 40+ component design-system library</span></div>
             <div class="case-metric"><span class="m-val"><em>+20</em>%</span><span class="m-lbl" data-i18n="case1.m2">next-gen portal adoption via per-franchise dynamic PWA manifests</span></div>
             <div class="case-metric"><span class="m-val">SOC&nbsp;2</span><span class="m-lbl" data-i18n="case1.m3">HIPAA · PHIPA · Québec Law 25 — regulated, multi-location scale</span></div>
           </div></div>
         </article>
 
         <!-- Case 2 — Aerospace -->
-        <article class="case reveal">
+        <article id="aerospace" class="case reveal">
           <div>
             <div class="case-index" data-i18n="case2.index">02 — 2022–present · Adda Tech, Montréal</div>
             <h3 data-i18n="case2.title">Aerospace Parts Platform</h3>
             <div class="role" data-i18n="case2.role">Team Lead · Frontend Architecture</div>
+            <p data-i18n="case2.lead">A faster parts-management platform for aerospace teams.</p>
+            <div class="case-metric case-result"><span class="m-val">2.9→<em>1.4</em>s</span><span class="m-lbl" data-i18n="case2.m1">p75 LCP via code-splitting, lazy loading &amp; profiling</span></div>
+            <details class="case-details"><summary data-i18n="work.details">Implementation details</summary>
             <p data-i18n="case2.desc">Front-end architecture for an aerospace application managing airplane parts — Angular &amp; React dashboards. Refactored the render-critical path with profiling and lazy loading for a materially faster, calmer UI, and shipped it through Dockerized CI/CD on AWS.</p>
             <div class="tags"><span>React</span><span>Angular</span><span>TypeScript</span><span>Docker</span><span>CI/CD</span><span>AWS</span></div>
+            </details>
           </div>
           <div class="case-side">
           <div class="case-visual visual-aero performance-visual" aria-hidden="true">
@@ -177,20 +192,23 @@
             <div class="performance-row"><span>1.4 s</span><i></i></div>
           </div>
           <div class="case-metrics">
-            <div class="case-metric"><span class="m-val">2.9→<em>1.4</em>s</span><span class="m-lbl" data-i18n="case2.m1">p75 LCP via code-splitting, lazy loading &amp; profiling</span></div>
             <div class="case-metric"><span class="m-val"><em>−40</em>%</span><span class="m-lbl" data-i18n="case2.m2">load time on the render-critical React path</span></div>
             <div class="case-metric"><span class="m-val">CI/CD</span><span class="m-lbl" data-i18n="case2.m3">Dockerized pipelines, deployed on AWS</span></div>
           </div></div>
         </article>
 
         <!-- Case 3 -->
-        <article class="case reveal">
+        <article id="sap" class="case reveal">
           <div>
             <div class="case-index" data-i18n="case3.index">03 — 2017–2022 · SAP Labs, Bengaluru</div>
             <h3 data-i18n="case3.title">SAP Ariba &amp; CX Suite UI</h3>
             <div class="role" data-i18n="case3.role">Front-End Lead / Senior Developer (T3)</div>
+            <p data-i18n="case3.lead">Supplier discovery and shared frontend tools for SAP Ariba and CX.</p>
+            <div class="case-metric case-result"><span class="m-val"><em>95</em>%</span><span class="m-lbl" data-i18n="case3.m1">unit + E2E coverage (Jest/Cypress) → −20% incidents</span></div>
+            <details class="case-details"><summary data-i18n="work.details">Implementation details</summary>
             <p data-i18n="case3.desc">Designed a supplier-discovery UI that let users post and invite suppliers in three clicks, decomposed a monolith into shared micro-frontends, built the internal <span class="mono">seller-commons</span> library, and integrated Emarsys into SAP Marketing over SSO.</p>
             <div class="tags"><span>React</span><span>Redux</span><span>Micro-frontends</span><span>SAPUI5</span><span>SSO</span><span>C#</span></div>
+            </details>
           </div>
           <div class="case-side">
           <div class="case-visual visual-sap" aria-hidden="true">
@@ -198,7 +216,6 @@
             <div class="sap-flow"><div class="sap-node primary">Request</div><div class="sap-line l1"></div><div class="sap-line l2"></div><div class="sap-line l3"></div><div class="sap-node n1">Match</div><div class="sap-node n2">Invite</div><div class="sap-node n3">Source</div></div>
           </div>
           <div class="case-metrics">
-            <div class="case-metric"><span class="m-val"><em>95</em>%</span><span class="m-lbl" data-i18n="case3.m1">unit + E2E coverage (Jest/Cypress) → −20% incidents</span></div>
             <div class="case-metric"><span class="m-val"><em>+25</em>%</span><span class="m-lbl" data-i18n="case3.m2">user engagement, −30% bug reports</span></div>
             <div class="case-metric"><span class="m-val"><em>+10</em>%</span><span class="m-lbl" data-i18n="case3.m3">upsell from a 5-cloud field-extension app</span></div>
           </div></div>
@@ -210,8 +227,12 @@
             <div class="case-index" data-i18n="case4.index">04 — SAP Labs · Platform leadership</div>
             <h3 data-i18n="case4.title">Legacy → React Migration</h3>
             <div class="role" data-i18n="case4.role">Leading a team of 8 engineers</div>
+            <p data-i18n="case4.lead">A React migration that cut initial load time for an enterprise app.</p>
+            <div class="case-metric case-result"><span class="m-val">6.1→<em>1.9</em>s</span><span class="m-lbl" data-i18n="case4.m1">initial load by parallelizing independent API calls</span></div>
+            <details class="case-details"><summary data-i18n="work.details">Implementation details</summary>
             <p data-i18n="case4.desc">Directed eight front-end engineers migrating an entire legacy application to a modern React framework, and re-sequenced independent API calls to run in parallel — collapsing a painful initial load and cutting long-term maintenance cost.</p>
             <div class="tags"><span>React</span><span>Team lead</span><span>Migration</span><span>Performance</span><span>Code review</span><span>Agile</span></div>
+            </details>
           </div>
           <div class="case-side">
           <div class="case-visual visual-migration" aria-hidden="true">
@@ -219,7 +240,6 @@
             <div class="migration-flow"><div class="legacy-column"><small>BEFORE</small><span></span><span></span><span></span><span></span></div><div class="migration-arrow">→</div><div class="modern-column"><small>AFTER</small><span></span><span></span><span></span><span></span></div></div>
           </div>
           <div class="case-metrics">
-            <div class="case-metric"><span class="m-val">6.1→<em>1.9</em>s</span><span class="m-lbl" data-i18n="case4.m1">initial load by parallelizing independent API calls</span></div>
             <div class="case-metric"><span class="m-val"><em>+60</em>%</span><span class="m-lbl" data-i18n="case4.m2">UI responsiveness after the migration</span></div>
             <div class="case-metric"><span class="m-val"><em>−30</em>%</span><span class="m-lbl" data-i18n="case4.m3">maintenance cost long-term</span></div>
           </div></div>
@@ -324,22 +344,28 @@
             <span><small data-i18n="contact.reply">Typical reply</small><span data-i18n="contact.replyValue">Within 1–2 days</span></span>
           </div>
         </div>
-        <div class="contact-actions" id="resume">
-          <div class="resume-panel">
-            <p class="resume-kicker" data-i18n="contact.resumeKicker">Résumé</p>
-            <h3 data-i18n="contact.resumeTitle">The traditional version, ready when you are.</h3>
-            <p data-i18n="contact.resumeLead">Choose PDF for a polished read, or Word when your hiring system prefers it.</p>
-            <div class="resume-downloads" aria-label="Résumé downloads">
-              <a class="btn btn-primary" href="resume/Gagan_Randhawa_Resume.pdf" download><span data-i18n="contact.resumePdf">PDF résumé</span><span aria-hidden="true">↓</span></a>
-              <a class="btn btn-ghost" href="resume/Gagan_Randhawa_Resume.docx" download><span data-i18n="contact.resumeDocx">Word résumé</span><span aria-hidden="true">↓</span></a>
-            </div>
+        <div class="contact-actions">
+          <div class="email-row">
+            <a class="btn btn-primary contact-email" href="mailto:randhawa_gagan@outlook.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>randhawa_gagan@outlook.com</span></a>
+          <button class="btn btn-ghost copy-email" aria-labelledby="copy-email-label" type="button" data-email="randhawa_gagan@outlook.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-9"/></svg><span class="contact-sr-only" id="copy-email-label" data-i18n="contact.copy">Copy email</span></button>
           </div>
-          <div class="contact-divider"><span data-i18n="contact.orConnect">Or connect directly</span></div>
-          <a class="btn btn-primary contact-email" href="mailto:randhawa_gagan@outlook.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>randhawa_gagan@outlook.com</span></a>
-          <button class="btn btn-ghost copy-email" type="button" data-email="randhawa_gagan@outlook.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-i18n="contact.copy">Copy email</span></button>
-          <div class="social-row">
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/gaganrandhawa91" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a class="btn btn-ghost" href="https://github.com/randhawagagan" target="_blank" rel="noopener">GitHub ↗</a>
+          <span class="contact-sr-only" id="copy-email-status" role="status"></span>
+          <div class="contact-footer">
+            <div class="resume-options" id="resume">
+              <h3 data-i18n="contact.resumeKicker">Prefer a traditional résumé?</h3>
+              <div class="resume-downloads">
+                <a class="btn btn-ghost" href="resume/Gagan_Randhawa_Resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-i18n="contact.resumePdf">PDF</span></a>
+                <a class="btn btn-ghost" href="resume/Gagan_Randhawa_Resume.docx" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-i18n="contact.resumeDocx">Word</span></a>
+              </div>
+            </div>
+            <div class="social-row">
+              <a class="quiet-link" aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/gaganrandhawa91" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM3.5 10h3v10h-3zm6 0h3v1.4a4 4 0 0 1 3.3-1.7c2.9 0 4.2 1.8 4.2 4.6V20h-3v-5.2c0-1.5-.6-2.3-1.9-2.3s-2.6.9-2.6 2.5v5h-3z"/></svg>
+              </a>
+              <a class="quiet-link" aria-label="GitHub" title="GitHub" href="https://github.com/randhawagagan" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -349,11 +375,17 @@
 
   <footer class="foot">
     <div class="foot-inner">
-      <span>© <span id="year"></span> Gagan Randhawa · Montréal, QC</span>
+      <span class="foot-signature"><svg class="glyph" viewBox="0 0 48 36" aria-hidden="true"><use href="#gr-mark"/></svg> <span>© <span id="year"></span> Gagan Randhawa · Montréal, QC</span></span>
       <span data-i18n="foot.built">Built with Three.js + a hand-written AI proxy · no template</span>
     </div>
   </footer>
 
+  <script>
+    if (location.protocol === "file:") {
+      document.documentElement.classList.add("file-preview");
+      document.getElementById("local-preview-link").hash = location.hash;
+    }
+  </script>
   <script type="module" src="src/main.js?v=resume3"></script>
 </body>
 </html>

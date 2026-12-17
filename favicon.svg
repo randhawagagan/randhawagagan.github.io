@@ -1,13 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5664ef"/>
-      <stop offset="1" stop-color="#3038a8"/>
-    </linearGradient>
-  </defs>
-  <rect x="1" y="1" width="30" height="30" rx="8" fill="#f8f9fc"/>
-  <rect x="1.5" y="1.5" width="29" height="29" rx="7.5" fill="none" stroke="#4550e0" stroke-opacity="0.35" stroke-width="1"/>
-  <text x="16" y="17" text-anchor="middle" dominant-baseline="central"
-        font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif"
-        font-weight="900" font-size="16" letter-spacing="-1" fill="url(#g)">GR</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <style>
+    svg { color: #414cdb }
+    @media (prefers-color-scheme: dark) { svg { color: #8491ff } }
+    @media (max-width: 32px) { .thread { display: none } }
+  </style>
+  <g transform="translate(0 6)" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 9A12 12 0 1 0 23 26V18H14"/>
+    <path d="M28 30V6H36A7 7 0 0 1 36 20H28M34 20L43 30"/>
+    <path class="thread" stroke="#23bfc9" stroke-width="1.2" d="M4 25C9 35 23 34 28 20S39 2 43 11"/>
+  </g>
 </svg>

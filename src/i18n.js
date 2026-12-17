@@ -17,13 +17,13 @@ export const translations = {
     /* ---- <head> / social meta ---- */
     "meta.title": "Gagan Randhawa — Frontend Architect & AI Product Builder",
     "meta.description":
-      "Gagan Randhawa — Senior frontend engineer and architect with 12+ years building enterprise web products. Angular, React, TypeScript. Now building AI-powered products end-to-end.",
+      "Gagan Randhawa, frontend architect in Montréal. 12+ years across SAP, ClinicMaster and aerospace. I lead Angular and React teams and build AI products.",
     "meta.ogTitle": "Gagan Randhawa — Frontend Architect & AI Product Builder",
     "meta.ogDescription":
-      "12+ years building enterprise frontends at SAP and in aerospace. Leading Angular/React teams, obsessed with performance and design systems. Now building AI-powered products.",
+      "Gagan Randhawa, frontend architect in Montréal. 12+ years across SAP, ClinicMaster and aerospace. I lead Angular and React teams and build AI products.",
     "meta.twitterTitle": "Gagan Randhawa — Frontend Architect & AI Product Builder",
     "meta.twitterDescription":
-      "12+ years building enterprise frontends. Now building AI-powered products, end-to-end.",
+      "Gagan Randhawa, frontend architect in Montréal. 12+ years across SAP, ClinicMaster and aerospace. I lead Angular and React teams and build AI products.",
 
     /* ---- Nav ---- */
     "nav.work": "Work",
@@ -36,12 +36,11 @@ export const translations = {
 
     /* ---- Hero ---- */
     "hero.eyebrow": "Frontend Architect · AI Product Builder · Montréal, QC",
-    "hero.h1":
-      'Enterprise-grade frontends, now pointed at <span class="lit">AI products</span>.',
-    "hero.sub":
-      "I'm Gagan — a senior frontend engineer and architect with 12+ years building web products at SAP and in aerospace. I lead Angular &amp; React teams, obsess over performance and design systems, and I build AI-powered products end-to-end.",
-    "hero.ctaPrimary": "See the work →",
-    "hero.ctaGhost": "Meet my portfolio AI",
+    "hero.h1": "<span>I architect frontends.</span> <span>I build <span class=\"lit\">AI products</span>.</span>",
+    "hero.sub": "I’m Gagan, a frontend architect with 12+ years of experience. I’ve built enterprise software at <a href=\"#sap\">SAP</a>, the frontend for <a href=\"#clinicmaster\">ClinicMaster</a>, and tools for <a href=\"#aerospace\">aerospace teams</a>. Today, I lead <strong>Angular</strong> and <strong>React</strong> teams and take AI products from idea to production.",
+    "hero.ctaPrimary": "View my work",
+    "hero.ctaGhost": "Ask my AI",
+    "hero.sectors": "<span><b>12+</b> years</span><span>Healthcare</span><span>Aerospace</span><span>Enterprise SaaS</span>",
     "hero.scroll": "Scroll",
 
     /* ---- Proof strip labels ---- */
@@ -61,6 +60,18 @@ export const translations = {
     /* Case 1 — ClinicMaster */
     "case1.index": "01 — 2022–present · Adda Tech, Montréal",
     "case1.title": "ClinicMaster — Healthcare SaaS",
+    "work.details": "Implementation details",
+    "case1.lead": "A healthcare platform for multi-location clinic networks.",
+    "case2.lead": "A faster parts-management platform for aerospace teams.",
+    "case3.lead": "Supplier discovery and shared frontend tools for SAP Ariba and CX.",
+    "case4.lead": "A React migration that cut initial load time for an enterprise app.",
+    "case1.arch": "Frontend architecture",
+    "case1.components": "Shared component library",
+    "case1.componentsNote": "40+ reusable components",
+    "case1.workspace": "Clinic workspace",
+    "case1.workspaceNote": "Scheduling, charting & billing",
+    "case1.portal": "Patient portal",
+    "case1.portalNote": "PWA themed per franchise",
     "case1.role": "Team Lead · Frontend Architecture",
     "case1.desc":
       "Adda Tech's flagship: a cloud platform running scheduling, charting, billing, and analytics for multi-location clinic networks (physio, mental health, sleep, aesthetics). I built the front-end architecture — a reusable component library, Redux + TypeScript state, and per-franchise PWA theming — for a SOC&nbsp;2 / HIPAA / Québec&nbsp;Law&nbsp;25-compliant product on Azure.",
@@ -162,11 +173,11 @@ export const translations = {
     "contact.replyValue": "Within 1–2 days",
     "contact.copy": "Copy email",
     "contact.copied": "Email copied",
-    "contact.resumeKicker": "Résumé",
+    "contact.resumeKicker": "Prefer a traditional résumé?",
     "contact.resumeTitle": "The traditional version, ready when you are.",
     "contact.resumeLead": "Choose PDF for a polished read, or Word when your hiring system prefers it.",
-    "contact.resumePdf": "PDF résumé",
-    "contact.resumeDocx": "Word résumé",
+    "contact.resumePdf": "PDF",
+    "contact.resumeDocx": "Word",
     "contact.orConnect": "Or connect directly",
 
     /* ---- Footer ---- */
@@ -177,13 +188,13 @@ export const translations = {
     /* ---- <head> / social meta ---- */
     "meta.title": "Gagan Randhawa — Architecte frontend & créateur de produits IA",
     "meta.description":
-      "Gagan Randhawa — Ingénieur et architecte frontend senior avec plus de 12 ans à bâtir des produits web d'entreprise. Angular, React, TypeScript. Aujourd'hui, des produits propulsés par l'IA, de bout en bout.",
+      "Gagan Randhawa, architecte frontend à Montréal. Plus de 12 ans d’expérience chez SAP, sur ClinicMaster et en aérospatiale. Je dirige des équipes Angular et React et crée des produits IA.",
     "meta.ogTitle": "Gagan Randhawa — Architecte frontend & créateur de produits IA",
     "meta.ogDescription":
-      "Plus de 12 ans à bâtir des frontends d'entreprise chez SAP et dans l'aérospatiale. Direction d'équipes Angular/React, obsédé par la performance et les design systems. Aujourd'hui, des produits propulsés par l'IA.",
+      "Gagan Randhawa, architecte frontend à Montréal. Plus de 12 ans d’expérience chez SAP, sur ClinicMaster et en aérospatiale. Je dirige des équipes Angular et React et crée des produits IA.",
     "meta.twitterTitle": "Gagan Randhawa — Architecte frontend & créateur de produits IA",
     "meta.twitterDescription":
-      "Plus de 12 ans à bâtir des frontends d'entreprise. Aujourd'hui, des produits propulsés par l'IA, de bout en bout.",
+      "Gagan Randhawa, architecte frontend à Montréal. Plus de 12 ans d’expérience chez SAP, sur ClinicMaster et en aérospatiale. Je dirige des équipes Angular et React et crée des produits IA.",
 
     /* ---- Nav ---- */
     "nav.work": "Travaux",
@@ -196,12 +207,11 @@ export const translations = {
 
     /* ---- Hero ---- */
     "hero.eyebrow": "Architecte frontend · Créateur de produits IA · Montréal, QC",
-    "hero.h1":
-      'Des frontends de calibre entreprise, désormais tournés vers les <span class="lit">produits IA</span>.',
-    "hero.sub":
-      "Je suis Gagan — ingénieur et architecte frontend senior avec plus de 12 ans à bâtir des produits web chez SAP et dans l'aérospatiale. Je dirige des équipes Angular &amp; React, je suis obsédé par la performance et les design systems, et je crée des produits propulsés par l'IA, de bout en bout.",
-    "hero.ctaPrimary": "Voir les réalisations →",
-    "hero.ctaGhost": "Découvrir mon IA portfolio",
+    "hero.h1": "<span>Je conçois des interfaces.</span> <span>Je crée des <span class=\"lit\">produits IA</span>.</span>",
+    "hero.sub": "Je suis Gagan, architecte frontend depuis plus de 12 ans. J’ai développé des logiciels d’entreprise chez <a href=\"#sap\">SAP</a>, l’interface de <a href=\"#clinicmaster\">ClinicMaster</a> et des outils pour <a href=\"#aerospace\">l’aérospatiale</a>. Aujourd’hui, je dirige des équipes <strong>Angular</strong> et <strong>React</strong> et je crée des produits IA, de l’idée à la mise en production.",
+    "hero.ctaPrimary": "Voir mes projets",
+    "hero.ctaGhost": "Mon IA",
+    "hero.sectors": "<span><b>12+</b> ans</span><span>Santé</span><span>Aérospatiale</span><span>SaaS d’entreprise</span>",
     "hero.scroll": "Défiler",
 
     /* ---- Proof strip labels ---- */
@@ -221,6 +231,18 @@ export const translations = {
     /* Case 1 — ClinicMaster */
     "case1.index": "01 — 2022–aujourd'hui · Adda Tech, Montréal",
     "case1.title": "ClinicMaster — SaaS santé",
+    "work.details": "Détails de mise en œuvre",
+    "case1.lead": "Une plateforme de santé pour les réseaux de cliniques multisites.",
+    "case2.lead": "Une plateforme de gestion des pièces plus rapide pour les équipes aérospatiales.",
+    "case3.lead": "Recherche de fournisseurs et outils front-end partagés pour SAP Ariba et CX.",
+    "case4.lead": "Une migration vers React qui a réduit le temps de chargement initial d’une application d’entreprise.",
+    "case1.arch": "Architecture front-end",
+    "case1.components": "Bibliothèque de composants partagée",
+    "case1.componentsNote": "Plus de 40 composants réutilisables",
+    "case1.workspace": "Espace clinique",
+    "case1.workspaceNote": "Rendez-vous, dossiers et facturation",
+    "case1.portal": "Portail patient",
+    "case1.portalNote": "PWA personnalisée par franchise",
     "case1.role": "Chef d'équipe · Architecture front-end",
     "case1.desc":
       "Le produit phare d'Adda Tech : une plateforme infonuagique gérant la prise de rendez-vous, les dossiers, la facturation et l'analytique pour des réseaux de cliniques multi-sites (physio, santé mentale, sommeil, esthétique). J'ai bâti l'architecture front-end — une bibliothèque de composants réutilisables, un état Redux + TypeScript et un thème PWA par franchise — pour un produit conforme à SOC&nbsp;2 / HIPAA / la Loi&nbsp;25 du Québec, sur Azure.",
@@ -324,11 +346,11 @@ export const translations = {
     "contact.replyValue": "Sous 1 à 2 jours",
     "contact.copy": "Copier le courriel",
     "contact.copied": "Courriel copié",
-    "contact.resumeKicker": "CV en anglais",
+    "contact.resumeKicker": "Vous préférez un CV classique (en anglais) ?",
     "contact.resumeTitle": "La version classique, prête à télécharger.",
     "contact.resumeLead": "Choisissez le PDF pour la lecture, ou Word si votre système de recrutement le préfère.",
-    "contact.resumePdf": "CV en PDF",
-    "contact.resumeDocx": "CV en format Word",
+    "contact.resumePdf": "PDF",
+    "contact.resumeDocx": "Word",
     "contact.orConnect": "Ou communiquer directement",
 
     /* ---- Footer ---- */
