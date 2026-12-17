@@ -59,25 +59,24 @@ export const translations = {
 
     /* Case 1 — ClinicMaster */
     "case1.index": "01 — 2022–present · Adda Tech, Montréal",
-    "case1.title": "ClinicMaster — Healthcare SaaS",
+    "case1.title": "ClinicMaster",
     "work.details": "Implementation details",
-    "case1.lead": "A healthcare platform for multi-location clinic networks.",
+    "case1.lead": "I led frontend development for a healthcare platform that helps clinics manage appointments, patient records and billing across multiple locations.",
     "case2.lead": "A faster parts-management platform for aerospace teams.",
     "case3.lead": "Supplier discovery and shared frontend tools for SAP Ariba and CX.",
     "case4.lead": "A React migration that cut initial load time for an enterprise app.",
-    "case1.arch": "Frontend architecture",
+    "case1.arch": "One design system, two interfaces",
     "case1.components": "Shared component library",
-    "case1.componentsNote": "40+ reusable components",
+    "case1.componentsNote": "40+ components · Angular & React",
     "case1.workspace": "Clinic workspace",
     "case1.workspaceNote": "Scheduling, charting & billing",
     "case1.portal": "Patient portal",
-    "case1.portalNote": "PWA themed per franchise",
+    "case1.portalNote": "Branded for each clinic network",
     "case1.role": "Team Lead · Frontend Architecture",
-    "case1.desc":
-      "Adda Tech's flagship: a cloud platform running scheduling, charting, billing, and analytics for multi-location clinic networks (physio, mental health, sleep, aesthetics). I built the front-end architecture — a reusable component library, Redux + TypeScript state, and per-franchise PWA theming — for a SOC&nbsp;2 / HIPAA / Québec&nbsp;Law&nbsp;25-compliant product on Azure.",
-    "case1.m1": "feature delivery time with a 40+ component design-system library",
-    "case1.m2": "next-gen portal adoption via per-franchise dynamic PWA manifests",
-    "case1.m3": "HIPAA · PHIPA · Québec Law 25 — regulated, multi-location scale",
+    "case1.desc": "I built a shared library of 40+ components for our Angular and React interfaces. We used TypeScript and Redux to manage application state. For the patient portal, I configured a separate web app manifest for each franchise so patients could install the portal with their clinic’s name and branding.",
+    "case1.m1": "Time to ship a feature",
+    "case1.m2": "Patient portal adoption",
+    "case1.m3": "SOC 2 · HIPAA · PHIPA · Québec Law 25",
 
     /* Case 2 — Aerospace */
     "case2.index": "02 — 2022–present · Adda Tech, Montréal",
@@ -230,27 +229,24 @@ export const translations = {
 
     /* Case 1 — ClinicMaster */
     "case1.index": "01 — 2022–aujourd'hui · Adda Tech, Montréal",
-    "case1.title": "ClinicMaster — SaaS santé",
+    "case1.title": "ClinicMaster",
     "work.details": "Détails de mise en œuvre",
-    "case1.lead": "Une plateforme de santé pour les réseaux de cliniques multisites.",
+    "case1.lead": "J’ai dirigé le développement frontend d’une plateforme de santé qui permet aux réseaux de cliniques de gérer les rendez-vous, les dossiers patients et la facturation.",
     "case2.lead": "Une plateforme de gestion des pièces plus rapide pour les équipes aérospatiales.",
     "case3.lead": "Recherche de fournisseurs et outils front-end partagés pour SAP Ariba et CX.",
     "case4.lead": "Une migration vers React qui a réduit le temps de chargement initial d’une application d’entreprise.",
-    "case1.arch": "Architecture front-end",
-    "case1.components": "Bibliothèque de composants partagée",
-    "case1.componentsNote": "Plus de 40 composants réutilisables",
+    "case1.arch": "Un système de design, deux interfaces",
+    "case1.components": "Bibliothèque commune",
+    "case1.componentsNote": "Plus de 40 composants · Angular et React",
     "case1.workspace": "Espace clinique",
     "case1.workspaceNote": "Rendez-vous, dossiers et facturation",
     "case1.portal": "Portail patient",
-    "case1.portalNote": "PWA personnalisée par franchise",
+    "case1.portalNote": "Aux couleurs de chaque réseau",
     "case1.role": "Chef d'équipe · Architecture front-end",
-    "case1.desc":
-      "Le produit phare d'Adda Tech : une plateforme infonuagique gérant la prise de rendez-vous, les dossiers, la facturation et l'analytique pour des réseaux de cliniques multi-sites (physio, santé mentale, sommeil, esthétique). J'ai bâti l'architecture front-end — une bibliothèque de composants réutilisables, un état Redux + TypeScript et un thème PWA par franchise — pour un produit conforme à SOC&nbsp;2 / HIPAA / la Loi&nbsp;25 du Québec, sur Azure.",
-    "case1.m1":
-      "de temps de livraison des fonctionnalités grâce à une bibliothèque de design system de plus de 40 composants",
-    "case1.m2":
-      "d'adoption du portail nouvelle génération via des manifestes PWA dynamiques par franchise",
-    "case1.m3": "HIPAA · PHIPA · Loi 25 du Québec — à l'échelle réglementée et multi-sites",
+    "case1.desc": "J’ai créé une bibliothèque de plus de 40 composants pour nos interfaces Angular et React. Nous avons utilisé TypeScript et Redux pour gérer l’état de l’application. J’ai configuré un manifeste web par franchise pour que les patients puissent installer le portail au nom et aux couleurs de leur clinique.",
+    "case1.m1": "Délai de livraison des fonctionnalités",
+    "case1.m2": "Adoption du portail patient",
+    "case1.m3": "SOC 2 · HIPAA · PHIPA · Loi 25 du Québec",
 
     /* Case 2 — Aerospace */
     "case2.index": "02 — 2022–aujourd'hui · Adda Tech, Montréal",

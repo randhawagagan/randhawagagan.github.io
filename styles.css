@@ -571,13 +571,24 @@ h1, h2, h3 { font-family: var(--font-body); font-weight: 700; letter-spacing: -0
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
-.case-feature .case-metric:first-child .m-val {
-  font-family: var(--font-body);
-  font-size: clamp(28px, 4vw, 48px);
-  color: var(--editorial-accent);
+.case-feature .role { color: var(--editorial-accent); }
+.clinic-outcomes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 22px 0 0;
+  padding-block: 18px;
+  border-block: 1px solid var(--border-2);
 }
-.case-feature .case-metric:first-child em { color: inherit; }
-.case-feature .case-metric { background: transparent; border: 0; border-top: 1px solid var(--border-2); border-radius: 0; padding-inline: 0; }
+.clinic-outcomes div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+.clinic-outcomes dt { color: var(--muted); font-size: 14px; line-height: 1.4; text-wrap: balance; }
+.clinic-outcomes dd { margin: 0; color: var(--editorial-accent); font: 700 clamp(30px,3vw,40px)/1.1 var(--font-body); letter-spacing: -.035em; }
+.case-feature .clinic-standards { margin: 0; text-align: center; font-size: 13px; text-wrap: balance; }
+.case-feature:has(details[open]) { align-items: start; }
+@media (max-width: 520px) {
+  .case-feature .architecture-branch { grid-template-columns: 1fr; gap: 20px; }
+  .case-feature .architecture-node { font-size: 15px; }
+}
 .performance-visual { display: grid; align-content: center; gap: 18px; padding: clamp(18px, 4vw, 38px); }
 .performance-row {
   position: relative;
@@ -608,7 +619,6 @@ h1, h2, h3 { font-family: var(--font-body); font-weight: 700; letter-spacing: -0
   color: var(--editorial-accent);
 }
 .work-list .case-result .m-val em { color: inherit; }
-.case-feature .case-side .case-metric:first-child .m-val { font-size: 22px; }
 .case-details { margin-top: 12px; }
 .case-details summary {
   min-height: 44px;
@@ -781,7 +791,6 @@ h1, h2, h3 { font-family: var(--font-body); font-weight: 700; letter-spacing: -0
 }
 .case-feature .case-index { color: var(--muted); }
 .case-feature .case-side { display: grid; }
-.case-feature .case-metric:first-child { align-items: center; }
 @media (min-width: 860px) {
   .work-list > .case:nth-child(even) { grid-template-columns: 1.1fr .9fr; }
   .work-list > .case:nth-child(even) > .case-side { grid-area: 1 / 1; }
