@@ -46,7 +46,7 @@ const PALETTES = {
     hoverDarken: 0.0, // dark theme: hover BRIGHTENS points (additive glow)
   },
   light: {
-    background: 0xecedf2, // soft light page background + fog
+    background: 0xf4f1eb, // warm gallery wall + fog
     // Deep, saturated colours so the structure reads clearly on the light page
     // (bloom is ~off in light, so contrast — not glow — has to carry it).
     primary: 0x2a2f8f, // deep indigo — wireframe lines + bulk points
@@ -56,8 +56,8 @@ const PALETTES = {
     pointColorScale: 1.0, // keep full saturation on the light field
     pointOpacity: 1.0, // fully opaque dots read best on light
     pointSize: 30.0, // slightly larger so the structure reads clearly
-    lineOpacity: 0.5, // stronger lines for a clearly visible skeleton
-    bloomStrength: 0.08, // near-off: bloom washes out an already-light page
+    lineOpacity: 0.72,
+    bloomStrength: 0,
     hoverDarken: 1.0, // light theme: hover DEEPENS points (brightening vanishes)
   },
 };
@@ -562,14 +562,14 @@ export function initHero(canvas, opts = {}) {
     [-3.1, 0.0, 1.0], [-0.4, -1.0, 1.2], [4.0, -5.5, -0.6],
   ], PALETTES[initialTheme]);
 
-  gInitial.group.position.set(-10.5, 7.8, 3.0);
+  gInitial.group.position.set(-10.5, 8.8, 5.0);
   gInitial.group.rotation.set(-0.1, 0.28, -0.12);
-  gInitial.group.scale.setScalar(0.94);
-  rInitial.group.position.set(11.2, -7.4, -1.5);
+  gInitial.group.scale.setScalar(1.09);
+  rInitial.group.position.set(11.2, -8.4, 3.5);
   rInitial.group.rotation.set(0.12, -0.32, 0.1);
-  rInitial.group.scale.setScalar(0.96);
-  knotObject.scale.setScalar(0.72);
-  knotObject.position.z = -1.5;
+  rInitial.group.scale.setScalar(1.12);
+  knotObject.scale.setScalar(0.66);
+  knotObject.position.z = -4;
   structure.add(gInitial.group, rInitial.group);
   const initials = [gInitial, rInitial];
 
@@ -665,6 +665,7 @@ export function initHero(canvas, opts = {}) {
     // Bloom strength flips live with the theme: a real glow in dark mode, all
     // but off in light mode (where it would just wash the light page out).
     bloomPass.strength = p.bloomStrength;
+    bloomPass.enabled = p.bloomStrength > 0;
   }
 
   /**
@@ -673,8 +674,10 @@ export function initHero(canvas, opts = {}) {
    */
   function updateWireframeOpacity() {
     const base = PALETTES[currentTheme].lineOpacity;
-    wireframeMaterial.opacity = base * introEase * (1.0 - scrollCurrent * 0.9);
-    const fade = introEase * (1.0 - scrollCurrent * 0.9);
+    const scrollFade = 1.0 - scrollCurrent * 0.9;
+    wireframeMaterial.opacity = base * 0.8 * introEase * scrollFade;
+    // The initials are legible as soon as WebGL draws its first frame.
+    const fade = (0.78 + 0.22 * introEase) * scrollFade;
     for (const initial of initials) {
       initial.wireMaterial.opacity = base * 1.35 * fade;
       initial.dustMaterial.opacity = 0.48 * fade;
@@ -726,16 +729,16 @@ export function initHero(canvas, opts = {}) {
   /**
    * World-space X offset that lands the knot's centre at the desired fraction
    * of the viewport width. `frac` is the shift as a fraction of the FULL
-   * viewport width (0 = centred at 50%, 0.20 = centred at 70%).
-   *   • wide  (≥1000px): 0.20  → knot centre ≈ 70%
-   *   • mid   (700–1000): ramps 0 → 0.20 (≈50% → 70%) so it eases in
+   * viewport width (0 = centred at 50%, 0.23 = centred at 73%).
+   *   • wide  (≥1000px): 0.23 → knot centre ≈ 73%
+   *   • mid   (700–1000): ramps 0 → 0.23
    *   • narrow (<700px):  0     → stays centred
    * @returns {number} world units to translate the structure group along +X
    */
   function computeKnotOffsetX(w, h) {
     let frac;
-    if (w >= 1000) frac = 0.2;
-    else if (w > 700) frac = 0.2 * ((w - 700) / 300); // ease-in across mid range
+    if (w >= 1000) frac = 0.23;
+    else if (w > 700) frac = 0.23 * ((w - 700) / 300); // ease-in across mid range
     else frac = 0;
     if (frac === 0) return 0;
 
@@ -854,14 +857,14 @@ export function initHero(canvas, opts = {}) {
     gInitial.group.rotation.y = 0.28 + Math.sin(elapsed * 0.075) * 0.32 + gHoverTurn;
     gInitial.group.rotation.x = -0.1 + Math.sin(elapsed * 0.1 + 0.8) * 0.12;
     gInitial.group.rotation.z = -0.12 + Math.sin(elapsed * 0.055) * 0.08 - gHoverTurn * 0.18;
-    gInitial.group.position.y = 7.8 + Math.sin(elapsed * 0.11) * 1.0;
-    gInitial.group.position.z = 3.0 + Math.cos(elapsed * 0.08) * 1.2;
+    gInitial.group.position.y = 8.8 + Math.sin(elapsed * 0.11) * 1.0;
+    gInitial.group.position.z = 5.0 + Math.cos(elapsed * 0.08) * 1.2;
 
     rInitial.group.rotation.y = -0.32 + Math.sin(elapsed * 0.06 + 2.1) * 0.3 - rHoverTurn * 0.22;
     rInitial.group.rotation.x = 0.12 + Math.sin(elapsed * 0.085 + 1.4) * 0.13 + rHoverTurn;
     rInitial.group.rotation.z = 0.1 + Math.sin(elapsed * 0.065 + 2.4) * 0.08 + rHoverTurn * 0.12;
-    rInitial.group.position.y = -7.4 + Math.sin(elapsed * 0.1 + 2.2) * 0.9;
-    rInitial.group.position.z = -1.5 + Math.cos(elapsed * 0.067 + 1.1) * 1.1;
+    rInitial.group.position.y = -8.4 + Math.sin(elapsed * 0.1 + 2.2) * 0.9;
+    rInitial.group.position.z = 3.5 + Math.cos(elapsed * 0.067 + 1.1) * 1.1;
 
     // Damped camera parallax toward the pointer target (X/Y; Z owned by scroll).
     pointerCurrent.lerp(pointerTarget, config.parallaxDamping);
