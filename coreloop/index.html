@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151420">
+  <meta name="description" content="Coreloop Health is a daily food journal for tracking calories and protein.">
+  <title>Coreloop · Health</title>
+  <style>
+:root {
+  color-scheme: dark;
+  font-family: "Inter", "Avenir Next", system-ui, sans-serif;
+  background: #151420;
+  color: #f4f1fa;
+  font-synthesis: none;
+  --canvas: #151420;
+  --panel: #201e2e;
+  --line: #363247;
+  --muted: #b7b0c8;
+  --violet: #cbb8ff;
+  --lime: #dcf79a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .36; cursor: default; }
+[hidden] { display: none !important; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+.shell { min-height: 100dvh; display: grid; grid-template-columns: 224px minmax(0, 1fr); }
+.sidebar { background: #191725; border-right: 1px solid #2d293c; padding: 32px 20px 23px; display: flex; flex-direction: column; min-width: 0; position: sticky; top: 0; height: 100dvh; }
+.brand { display: flex; align-items: center; width: fit-content; margin: 0 10px; font-size: 1.62rem; letter-spacing: -.085em; font-weight: 850; }
+.brand-mark { width: 29px; height: 27px; display: inline-block; position: relative; flex: none; margin-right: 9px; }
+.brand-mark::before, .brand-mark::after { content: ""; position: absolute; width: 17px; height: 11px; border: 2.5px solid var(--lime); border-radius: 12px; transform: rotate(-38deg); left: 1px; top: 10px; }
+.brand-mark::after { left: 9px; top: 5px; }
+.brand-period { color: var(--lime); }
+.domain { display: flex; gap: 9px; align-items: center; margin: 49px 11px 13px; font-weight: 680; color: var(--muted); font-size: .875rem; }
+.domain-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+nav { display: grid; gap: 6px; }
+nav a, .sidebar-footer button { display: flex; align-items: center; gap: 12px; padding: 12px 11px; min-height: 46px; font-weight: 650; font-size: .9rem; border-radius: 10px; color: var(--muted); }
+nav a:hover, .sidebar-footer button:hover { background: #262337; color: #fff; }
+nav a[aria-current="page"] { color: #e0d4ff; background: #302743; box-shadow: inset 0 0 0 1px #44365e; }
+.sidebar-footer { margin-top: auto; border-top: 1px solid #2d293c; padding-top: 12px; }
+.sidebar-footer button { border: 0; background: transparent; width: 100%; text-align: left; }
+[data-icon] { width: 19px; height: 19px; display: inline-grid; place-items: center; flex: none; }
+[data-icon] svg { display: block; width: 100%; height: 100%; }
+main { min-width: 0; }
+.masthead, .content, .main-footer { width: min(100%, 1280px); margin-inline: auto; padding-inline: clamp(24px, 4.05vw, 64px); }
+.masthead { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #2d293c; }
+.date-label { color: var(--muted); display: flex; align-items: center; gap: 9px; font-weight: 620; font-size: .9rem; }
+.button, .icon-button { border: 1px solid transparent; border-radius: 10px; min-height: 44px; display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 0 14px; font-size: .9rem; font-weight: 750; transition: background .16s, border-color .16s; }
+.primary { background: var(--lime); color: #1b2211; }
+.primary:hover { background: #e9ffba; }
+.secondary, .icon-button { color: #eae4f5; background: #282537; border-color: #403951; }
+.secondary:hover, .icon-button:hover:not(:disabled) { background: #39324d; }
+.icon-button { min-width: 44px; padding: 0 8px; }
+.plus { font-size: 1.23rem; font-weight: 530; line-height: 1; }
+.content { padding-top: 41px; }
+.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+.eyebrow { font-size: .875rem; color: var(--lime); letter-spacing: .13em; font-weight: 730; margin-bottom: 11px; }
+h1 { font-size: clamp(2.65rem, 4.5vw, 4.05rem); letter-spacing: -.07em; line-height: .99; font-weight: 820; }
+.intro .muted { margin-top: 13px; }
+.muted { color: var(--muted); line-height: 1.45; }
+.date-controls { display: flex; gap: 5px; align-items: stretch; flex: none; }
+.date-controls .icon-button { background: #211e2f; }
+input, select { min-height: 44px; border: 1px solid #48415a; background: #1a1826; color: #f4f1fa; border-radius: 8px; padding: 8px 11px; min-width: 0; }
+#day-picker { width: 145px; font-size: .875rem; font-weight: 650; }
+.metric-grid, .details-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.details-grid { margin-top: 26px; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }
+.metric { --accent: var(--lime); background: #242733; background: linear-gradient(135deg,#252a31,#20242a); border: 1px solid #41483f; border-radius: 16px; padding: 21px 23px 20px; }
+.metric.protein { --accent: var(--violet); background: linear-gradient(135deg,#2c243e,#262032); border-color: #493b60; }
+.metric-header { display: flex; justify-content: space-between; align-items: center; gap: 7px; }
+.metric-label { display:flex; align-items:center; gap: 10px; font-weight: 730; }
+.metric-icon, .meal-icon { width: 37px; height: 37px; padding: 8px; border-radius: 10px; color: var(--accent); background: #363e32; }
+.protein .metric-icon { background: #403353; }
+.metric-percent { font-weight: 720; font-size: .875rem; color: var(--accent); }
+.metric-total { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; margin: 16px 0 15px; }
+.metric-total strong { font-size: clamp(2.2rem, 4vw, 3.25rem); line-height: .98; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.metric-total span { color: var(--muted); font-size: .9375rem; }
+.track { background: #ffffff1b; border-radius: 15px; overflow: hidden; height: 7px; }
+.track > span { height: 100%; display:block; background: var(--accent); border-radius: inherit; transition: width .25s; }
+.metric-caption { color: var(--accent); margin-top: 11px; font-weight: 700; font-size: .875rem; }
+.panel { padding: 21px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; min-width: 0; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 18px; }
+.panel h2 { font-size: 1.27rem; letter-spacing: -.026em; }
+.panel-header .muted, .meal .muted { margin-top: 3px; font-size: .875rem; }
+.meal { border-radius: 12px; border: 1px solid #413550; background: #2a233a; padding: 15px; }
+.meal-heading { display: flex; align-items: center; gap: 11px; }
+.meal-icon { width: 40px; height: 40px; color: var(--violet); background: #403353; }
+.meal h3 { font-size: 1rem; overflow-wrap: anywhere; }
+.meal ul { margin: 15px 0; padding: 0; list-style: none; }
+.meal li { display: flex; align-items: baseline; gap: 8px; font-size: .875rem; color: #e0d9ec; line-height: 1.35; padding: 4px 0; overflow-wrap: anywhere; }
+.meal li::before { content: ""; width: 5px; height: 5px; background: #b6a0e6; border-radius: 50%; flex: none; transform: translateY(-2px); }
+.meal-button { background: var(--violet); color: #251b36; width: 100%; }
+.meal-button:hover { background: #ddcfff; }
+.empty { border: 1px dashed #484058; min-height: 193px; border-radius: 12px; display: grid; justify-items: center; align-content: center; text-align: center; gap: 8px; padding: 20px 15px; }
+.empty-icon { color: var(--violet); background: #332a46; width: 43px; height: 43px; padding: 10px; border-radius: 12px; }
+.empty strong { font-weight: 730; }
+.empty p { max-width: 310px; font-size: .875rem; }
+.group { margin-top: 14px; }
+.group h3 { font-size: .875rem; color: var(--violet); margin: 0 0 3px; }
+.entry { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.entry-name { overflow-wrap: anywhere; font-weight: 620; font-size: .9375rem; }
+.entry-nutrition { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-size: .875rem; }
+.entry-nutrition span { display: block; white-space: nowrap; }
+.compact { min-height: 44px; min-width: 44px; }
+.history-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 14px; align-items: center; text-align: left; min-height: 64px; background: transparent; color: inherit; border: 0; border-top: 1px solid var(--line); width: 100%; padding: 9px 8px; border-radius: 5px; }
+.history-row:hover { background: #2b263c; }
+.history-row span { font-size: .875rem; color: var(--muted); }
+.history-row span:first-child { color: inherit; font-weight: 700; }
+.history-row small { display: block; color: var(--muted); margin-top: 3px; font-size: .875rem; }
+.main-footer { padding-block: 23px; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .8125rem; }
+.brand-mark.small { transform: scale(.62); transform-origin: left center; width: 19px; margin-right: 0; }
+.footer-divider { width: 3px; height: 3px; border-radius: 50%; background: currentColor; margin: 0 1px; }
+dialog { width: min(540px, calc(100% - 24px)); max-height: calc(100dvh - 26px); color: inherit; background: var(--panel); border: 1px solid #524667; border-radius: 17px; padding: 20px; box-shadow: 0 24px 80px #0e0b18bb; }
+dialog::backdrop { background: #0b0913be; }
+.dialog-header, .dialog-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dialog-header { margin-bottom: 15px; }
+.dialog-header h2 { font-size: 1.4rem; }
+.dialog-footer { margin-top: 17px; justify-content: flex-end; }
+.field, .fields { display: grid; gap: 7px; }
+.field { min-width: 0; font-size: .875rem; font-weight: 680; }
+.fields { margin-block: 12px; }
+.field-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin: 10px 0; }
+legend { color: var(--violet); padding: 0 5px; }
+.danger { color: #ffc0cb; background: #432b3d; border-color: #684258; margin-top: 13px; }
+.form-error { color: #ffc0cb; margin-top: 10px; font-size: .875rem; }
+.toast { position: fixed; z-index: 3; right: 18px; bottom: 18px; max-width: calc(100vw - 36px); background: #302742; color: #fff; padding: 13px 16px; border: 1px solid #65537d; border-radius: 11px; box-shadow: 0 6px 28px #0b0913a8; }
+@media (max-width: 1050px) {
+  .shell { grid-template-columns: 184px minmax(0,1fr); }
+  .sidebar { padding-inline: 14px; }
+  .masthead, .content, .main-footer { padding-inline: 25px; }
+}
+@media (max-width: 810px) {
+  .shell { display:block; }
+  .sidebar { position: static; height: auto; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 20px 8px; }
+  .brand { margin: 0; align-self: center; }
+  .domain { display:none; }
+  nav { display: flex; grid-row: 2; grid-column: 1 / -1; }
+  .sidebar-footer { border: 0; padding: 0; }
+  .masthead { min-height: 64px; }
+  .content { padding-top: 28px; }
+}
+@media (max-width: 575px) {
+  .masthead, .content, .main-footer { padding-inline: 14px; }
+  .sidebar { padding-inline: 14px; }
+  .intro { flex-direction: column; align-items: flex-start; gap: 15px; margin-bottom: 17px; }
+  .intro .muted { margin-top: 9px; }
+  .metric-grid, .details-grid { gap: 9px; }
+  .details-grid { grid-template-columns: 1fr; margin-top: 13px; gap: 12px; }
+  .metric { padding: 12px 10px; }
+  .metric-total { column-gap: 5px; margin: 12px 0 11px; }
+  .metric-total strong { font-size: 1.95rem; }
+  .metric-total span { font-size: .875rem; }
+  .metric-label { gap: 5px; font-size: .875rem; }
+  .metric-icon { width: 24px; height: 24px; padding: 3px; }
+  .panel { padding: 15px; }
+  .history-row { gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#today"><span class="brand-mark" aria-hidden="true"></span>coreloop<span class="brand-period">.</span></a>
+      <div class="domain"><span class="domain-dot"></span> Health</div>
+      <nav aria-label="Health">
+        <a href="#today" data-nav="today"><span class="nav-icon" data-icon="journal"></span> Daily log</a>
+        <a href="#history" data-nav="history"><span class="nav-icon" data-icon="history"></span> History</a>
+      </nav>
+      <div class="sidebar-footer"><button type="button" data-action="targets"><span class="nav-icon" data-icon="settings"></span> Edit targets</button></div>
+    </aside>
+    <main>
+      <header class="masthead">
+        <div class="date-label"><span class="nav-icon" data-icon="calendar"></span><time id="header-date"></time></div>
+        <button class="button primary" type="button" data-action="add"><span class="plus" aria-hidden="true">+</span> Add food</button>
+      </header>
+      <div id="dashboard" class="content">
+        <section class="intro" aria-labelledby="day-title">
+          <div class="intro-copy"><p class="eyebrow" id="day-kicker">DAILY NUTRITION</p><h1 id="day-title">Today’s log</h1><p class="muted" id="day-description">See what you’ve logged and what’s left for the day.</p></div>
+          <div class="date-controls">
+            <button class="icon-button" data-action="previous" aria-label="Previous day"><span data-icon="left"></span></button>
+            <input type="date" id="day-picker" aria-label="Choose a log date">
+            <button class="icon-button" data-action="next" aria-label="Next day"><span data-icon="right"></span></button>
+          </div>
+        </section>
+        <section class="metric-grid" id="metrics" aria-label="Daily nutrition totals"></section>
+        <div class="details-grid">
+          <section class="panel journal" aria-labelledby="journal-title">
+            <div class="panel-header"><div><h2 id="journal-title">Food log</h2><p id="journal-count" class="muted"></p></div><button class="button secondary" data-action="add"><span class="plus" aria-hidden="true">+</span> Add food</button></div>
+            <div id="entries"></div>
+          </section>
+          <section class="panel saved" aria-labelledby="saved-title">
+            <div class="panel-header"><div><h2 id="saved-title">Saved meal</h2><p class="muted">Ready to log in one tap</p></div><button class="icon-button compact" data-action="breakfast" aria-label="Edit saved breakfast"><span data-icon="edit"></span></button></div>
+            <div class="meal">
+              <div class="meal-heading"><span class="meal-icon" data-icon="sun"></span><div><h3 id="breakfast-name"></h3><p id="meal-totals" class="muted"></p></div></div>
+              <ul id="meal-items"></ul>
+              <button class="button meal-button" data-action="log-breakfast"><span class="plus" aria-hidden="true">+</span> Log breakfast</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div id="history" class="content" hidden>
+        <section class="intro"><div><p class="eyebrow">DAILY NUTRITION</p><h1>History</h1><p class="muted">Review past days and open any log to see its entries.</p></div></section>
+        <section class="panel history-panel" aria-labelledby="history-title">
+          <div class="panel-header"><h2 id="history-title">Past days</h2></div>
+          <div id="history-rows"></div>
+        </section>
+      </div>
+      <footer class="main-footer"><span class="brand-mark small" aria-hidden="true"></span> Coreloop Health <span class="footer-divider"></span> Saved in this browser</footer>
+    </main>
+  </div>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <header class="dialog-header"><h2 id="editor-title"></h2><button type="button" class="icon-button" data-action="close" aria-label="Close dialog"><span data-icon="close"></span></button></header>
+      <div id="editor-fields"></div>
+      <p id="editor-error" class="form-error" hidden></p>
+      <footer class="dialog-footer"><button class="button secondary" type="button" data-action="close">Cancel</button><button class="button primary" id="editor-submit" type="submit">Save</button></footer>
+    </form>
+  </dialog>
+  <div class="toast" id="status" role="status" hidden></div>
+<script>
+"use strict";
+
+const icons = {
+  journal: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+  history: '<path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7m2-5v5l3 2"/>',
+  settings: '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#211e2f"/><circle cx="15" cy="17" r="2.5" fill="#211e2f"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>',
+  left: '<path d="m14 6-6 6 6 6"/>',
+  right: '<path d="m10 6 6 6-6 6"/>',
+  edit: '<path d="m14 6 4 4M4 20l4-.8L20 7.2 16.8 4 4.8 16z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',
+  calories: '<path d="M12 22c-4.2 0-7-2.8-7-6.4 0-2.2 1.2-4.2 3.4-6.3 0 1.9.7 2.7 1.4 3.1.3-4.1 2.9-6.1 3.8-9.9 3.2 3.4 5.4 8.3 5.4 12.9 0 3.8-2.8 6.6-7 6.6Z"/><path d="M9 19c0-1.5 1.2-2.7 3-4.6 1.8 1.9 3 3 3 4.6a3 3 0 0 1-6 0Z"/>',
+  protein: '<path d="m7 17 10-10M3 14l7 7M14 3l7 7M2 18l4 4M18 2l4 4M5 12l7 7M12 5l7 7"/>',
+  close: '<path d="m6 6 12 12M6 18 18 6"/>'
+};
+
+const storageKey = "coreloop.health.v1";
+const initialState = {
+  targets: { calories: 2200, protein: 160 },
+  breakfast: {
+    name: "Usual breakfast",
+    foods: [
+      { name: "2 slices St-Méthode sesame & oat bread", calories: 180, protein: 7 },
+      { name: "½ cup Kirkland egg whites", calories: 60, protein: 13 },
+      { name: "2 whole eggs", calories: 140, protein: 12 }
+    ]
+  },
+  days: {}
+};
+const mealTypes = ["Breakfast", "Lunch", "Dinner", "Snack"];
+const number = new Intl.NumberFormat("en-CA", { maximumFractionDigits: 2 });
+const fullDate = new Intl.DateTimeFormat("en-CA", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+const shortDate = new Intl.DateTimeFormat("en-CA", { weekday: "short", month: "short", day: "numeric" });
+const $ = (id) => document.getElementById(id);
+let activeDate = dayKey();
+let lastToday = activeDate;
+let view = "today";
+let editing;
+let toastTimer;
+
+function dayKey(date = new Date()) {
+  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
+}
+
+function dateFromKey(key) {
+  return new Date(key + "T12:00:00");
+}
+
+function validDate(key) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(key) && dayKey(dateFromKey(key)) === key && key <= dayKey();
+}
+
+function readState() {
+  const saved = localStorage.getItem(storageKey);
+  return saved ? JSON.parse(saved) : structuredClone(initialState);
+}
+
+let state = structuredClone(initialState);
+let loadFailed = false;
+try {
+  state = readState();
+} catch {
+  loadFailed = true;
+}
+
+function commit(update) {
+  try {
+    const latest = readState();
+    update(latest);
+    localStorage.setItem(storageKey, JSON.stringify(latest));
+    state = latest;
+    return true;
+  } catch (error) {
+    const message = error.message === "Entry unavailable"
+      ? "This entry changed in another tab. Close this dialog and reopen the entry."
+      : "Coreloop could not save to this browser. Your previous log is still in place.";
+    if ($("editor").open) {
+      $("editor-error").textContent = message;
+      $("editor-error").hidden = false;
+    } else {
+      announce(message);
+    }
+    return false;
+  }
+}
+
+function totals(foods) {
+  return foods.reduce((sum, food) => ({
+    calories: sum.calories + food.calories,
+    protein: sum.protein + food.protein
+  }), { calories: 0, protein: 0 });
+}
+
+function rounded(value) {
+  return Math.round(value * 100) / 100;
+}
+
+function format(value) {
+  return number.format(rounded(value));
+}
+
+function escapeHtml(value) {
+  const replacements = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value).replace(/[&<>"']/g, (character) => replacements[character]);
+}
+
+function icon(name) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[name] + '</svg>';
+}
+
+function announce(message) {
+  clearTimeout(toastTimer);
+  $("status").hidden = false;
+  $("status").textContent = message;
+  toastTimer = setTimeout(() => { $("status").hidden = true; }, 4200);
+}
+
+function metric(key, consumed, target) {
+  const protein = key === "protein";
+  const label = protein ? "Protein" : "Calories";
+  const unit = protein ? "g" : "kcal";
+  const percent = Math.round(consumed / target * 100);
+  const remaining = rounded(target - consumed);
+  let caption = "Target reached";
+  if (remaining > 0) caption = format(remaining) + " " + unit + " left";
+  if (remaining < 0) caption = format(-remaining) + " " + unit + " over target";
+  return `<article class="metric ${key}">
+    <div class="metric-header"><div class="metric-label"><span data-icon="${key}" class="metric-icon">${icon(key)}</span>${label}</div><span class="metric-percent">${format(percent)}%</span></div>
+    <div class="metric-total"><strong>${format(consumed)}</strong><span> / ${format(target)} ${unit}</span></div>
+    <div class="track" aria-hidden="true"><span style="width:${Math.min(100, percent)}%"></span></div>
+    <p class="metric-caption">${caption}</p>
+  </article>`;
+}
+
+function empty(iconName, title, copy) {
+  return `<div class="empty"><span class="empty-icon" data-icon="${iconName}">${icon(iconName)}</span><strong>${title}</strong><p class="muted">${copy}</p></div>`;
+}
+
+function renderEntries(foods) {
+  if (!foods.length) return empty("journal", "No food logged yet", "Add a food or log your saved breakfast to start tracking this day.");
+  return mealTypes.map((type) => {
+    const group = foods.filter((food) => food.meal === type);
+    if (!group.length) return "";
+    const rows = group.map((food) => `<div class="entry">
+      <span class="entry-name">${escapeHtml(food.name)}</span>
+      <span class="entry-nutrition"><span>${format(food.calories)} kcal</span><span>${format(food.protein)} g protein</span></span>
+      <button class="icon-button compact" data-action="edit" data-id="${escapeHtml(food.id)}" aria-label="Edit ${escapeHtml(food.name)}"><span data-icon="edit">${icon("edit")}</span></button>
+    </div>`).join("");
+    return `<section class="group"><h3>${type}</h3>${rows}</section>`;
+  }).join("");
+}
+
+function renderHistory(today) {
+  const keys = Object.keys(state.days).filter((key) => key !== today && state.days[key].foods.length).sort().reverse();
+  $("history-rows").innerHTML = keys.length ? keys.map((key) => {
+    const day = state.days[key];
+    const sum = totals(day.foods);
+    const targets = day.targets || state.targets;
+    return `<button class="history-row" data-action="show-day" data-date="${key}">
+      <span>${fullDate.format(dateFromKey(key))}<small>${day.foods.length} ${day.foods.length === 1 ? "entry" : "entries"}</small></span>
+      <span>${format(sum.calories)} / ${format(targets.calories)} kcal</span>
+      <span>${format(sum.protein)} / ${format(targets.protein)} g protein</span>
+    </button>`;
+  }).join("") : empty("history", "No past days yet", "Days with logged food will appear here after today.");
+}
+
+function render() {
+  const today = dayKey();
+  if (activeDate === lastToday && today !== lastToday) activeDate = today;
+  lastToday = today;
+  const isToday = activeDate === today;
+  const date = dateFromKey(activeDate);
+  const day = state.days[activeDate];
+  const foods = day?.foods || [];
+  const targets = isToday ? state.targets : day?.targets || state.targets;
+  $("dashboard").hidden = view === "history";
+  $("history").hidden = view !== "history";
+  for (const nav of document.querySelectorAll("[data-nav]")) {
+    if (nav.dataset.nav === view) nav.setAttribute("aria-current", "page");
+    else nav.removeAttribute("aria-current");
+  }
+  const displayedDate = view === "history" ? today : activeDate;
+  $("header-date").dateTime = displayedDate;
+  $("header-date").textContent = shortDate.format(dateFromKey(displayedDate));
+  $("day-picker").max = today;
+  $("day-picker").value = activeDate;
+  document.querySelector('[data-action="next"]').disabled = isToday;
+  $("day-title").textContent = isToday ? "Today’s log" : shortDate.format(date) + " log";
+  $("day-description").textContent = isToday ? "See what you’ve logged and what’s left for the day." : fullDate.format(date);
+  const sum = totals(foods);
+  $("metrics").innerHTML = metric("calories", sum.calories, targets.calories) + metric("protein", sum.protein, targets.protein);
+  $("journal-count").textContent = foods.length + (foods.length === 1 ? " entry" : " entries");
+  $("entries").innerHTML = renderEntries(foods);
+  $("breakfast-name").textContent = state.breakfast.name;
+  const breakfast = totals(state.breakfast.foods);
+  $("meal-totals").textContent = format(breakfast.calories) + " kcal · " + format(breakfast.protein) + " g protein";
+  $("meal-items").replaceChildren(...state.breakfast.foods.map((food) => {
+    const item = document.createElement("li");
+    item.textContent = food.name;
+    return item;
+  }));
+  renderHistory(today);
+}
+
+function selectDay(key) {
+  if (!validDate(key)) return;
+  const nextHash = key === dayKey() ? "#today" : "#day=" + key;
+  if (location.hash === nextHash) route();
+  else location.hash = nextHash;
+}
+
+function route() {
+  const hash = location.hash;
+  view = hash === "#history" ? "history" : "today";
+  activeDate = hash.startsWith("#day=") && validDate(hash.slice(5)) ? hash.slice(5) : dayKey();
+  lastToday = dayKey();
+  render();
+}
+
+function field(label, name, value, type = "text", minimum = 0) {
+  const rules = type === "number" ? `min="${minimum}" max="100000" step="0.01" inputmode="decimal"` : 'maxlength="120"';
+  return `<label class="field">${label}<input required name="${name}" type="${type}" value="${escapeHtml(value)}" ${rules}></label>`;
+}
+
+function nutritionFields(food, suffix = "") {
+  return `<div class="field-pair">${field("Calories (kcal)", "calories" + suffix, food.calories, "number")}
+    ${field("Protein (g)", "protein" + suffix, food.protein, "number")}</div>`;
+}
+
+function openEditor(mode, id) {
+  const date = view === "history" ? dayKey() : activeDate;
+  editing = { mode, id, date };
+  let fields;
+  let title;
+  if (mode === "targets") {
+    title = "Edit daily targets";
+    const targets = state.targets;
+    fields = '<div class="fields field-pair">' + field("Calories (kcal)", "calories", targets.calories, "number", .01)
+      + field("Protein (g)", "protein", targets.protein, "number", .01) + '</div>'
+      + '<p class="muted">These targets apply to today and future days.</p>';
+  } else if (mode === "breakfast") {
+    title = "Edit saved breakfast";
+    fields = field("Meal name", "mealName", state.breakfast.name) + state.breakfast.foods.map((food, i) =>
+      `<fieldset><legend>Food ${i + 1}</legend><div class="fields">${field("Food name", "name" + i, food.name)}
+      ${nutritionFields(food, i)}</div></fieldset>`).join("");
+  } else {
+    const existing = mode === "edit" ? state.days[date]?.foods.find((food) => food.id === id) : null;
+    if (mode === "edit" && !existing) return;
+    const food = existing || { name: "", calories: "", protein: "", meal: "Breakfast" };
+    title = mode === "edit" ? "Edit food" : "Add food";
+    fields = `<p class="muted">${fullDate.format(dateFromKey(date))}</p><div class="fields">
+      ${field("Food name", "name", food.name)}${nutritionFields(food)}
+      <label class="field">Meal<select name="meal">${mealTypes.map((type) => `<option${food.meal === type ? " selected" : ""}>${type}</option>`).join("")}</select></label>
+      </div>${existing ? '<button type="button" class="button danger" data-action="confirm-delete">Remove entry</button>' : ""}`;
+  }
+  $("editor-fields").innerHTML = fields;
+  $("editor-title").textContent = title;
+  $("editor-submit").textContent = mode === "add" ? "Log food" : "Save changes";
+  $("editor-error").hidden = true;
+  $("editor").showModal();
+}
+
+function foodFrom(form, suffix = "") {
+  return {
+    name: form.get("name" + suffix).trim(),
+    calories: Number(form.get("calories" + suffix)),
+    protein: Number(form.get("protein" + suffix))
+  };
+}
+
+function dayFor(draft, key) {
+  return draft.days[key] ||= { targets: { ...draft.targets }, foods: [] };
+}
+
+function closeAndRefresh(message) {
+  $("editor").close();
+  render();
+  announce(message);
+}
+
+function deleteFood() {
+  const { id, date } = editing;
+  const ok = commit((draft) => {
+    const foods = draft.days[date]?.foods;
+    if (!foods?.some((food) => food.id === id)) throw new Error("Entry unavailable");
+    draft.days[date].foods = foods.filter((food) => food.id !== id);
+    if (!draft.days[date].foods.length) delete draft.days[date];
+  });
+  if (ok) closeAndRefresh("Food removed.");
+}
+
+$("editor-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const { mode, id, date } = editing;
+  if (mode === "delete") {
+    deleteFood();
+    return;
+  }
+  for (const input of event.currentTarget.querySelectorAll('input[type="text"]')) {
+    if (!input.value.trim()) {
+      input.setCustomValidity("Enter a name.");
+      input.reportValidity();
+      return;
+    }
+  }
+  const form = new FormData(event.currentTarget);
+  const ok = commit((draft) => {
+    if (mode === "targets") {
+      draft.targets = { calories: Number(form.get("calories")), protein: Number(form.get("protein")) };
+      if (draft.days[dayKey()]) draft.days[dayKey()].targets = { ...draft.targets };
+    } else if (mode === "breakfast") {
+      draft.breakfast = {
+        name: form.get("mealName").trim(),
+        foods: state.breakfast.foods.map((_, i) => foodFrom(form, i))
+      };
+    } else {
+      const food = { ...foodFrom(form), meal: form.get("meal"), id: id || crypto.randomUUID() };
+      if (mode === "add") dayFor(draft, date).foods.push(food);
+      else {
+        const foods = draft.days[date]?.foods;
+        const index = foods?.findIndex((entry) => entry.id === id) ?? -1;
+        if (index < 0) throw new Error("Entry unavailable");
+        foods[index] = food;
+      }
+    }
+  });
+  if (ok) closeAndRefresh({ add: "Food logged.", edit: "Food updated.", targets: "Targets updated.", breakfast: "Saved breakfast updated." }[mode]);
+});
+
+$("editor-form").addEventListener("input", (event) => {
+  if (event.target instanceof HTMLInputElement) event.target.setCustomValidity("");
+});
+
+document.addEventListener("click", (event) => {
+  const control = event.target.closest("[data-action]");
+  if (!control) return;
+  const action = control.dataset.action;
+  switch (action) {
+    case "add":
+    case "edit":
+    case "targets":
+    case "breakfast":
+      openEditor(action, control.dataset.id);
+      break;
+    case "previous":
+    case "next": {
+      const date = dateFromKey(activeDate);
+      date.setDate(date.getDate() + (action === "next" ? 1 : -1));
+      selectDay(dayKey(date));
+      break;
+    }
+    case "show-day":
+      selectDay(control.dataset.date);
+      break;
+    case "log-breakfast": {
+      const ok = commit((draft) => {
+        const foods = draft.breakfast.foods.map((food) => ({ ...food, id: crypto.randomUUID(), meal: "Breakfast" }));
+        dayFor(draft, activeDate).foods.push(...foods);
+      });
+      if (ok) {
+        render();
+        announce("Breakfast logged.");
+      }
+      break;
+    }
+    case "close":
+      $("editor").close();
+      break;
+    case "confirm-delete":
+      editing.mode = "delete";
+      $("editor-title").textContent = "Remove this entry?";
+      $("editor-fields").innerHTML = '<p class="muted">This food will be removed from the selected day.</p>';
+      $("editor-error").hidden = true;
+      $("editor-submit").textContent = "Remove entry";
+      $("editor-submit").focus();
+      break;
+  }
+});
+
+$("day-picker").addEventListener("change", (event) => {
+  if (validDate(event.target.value)) selectDay(event.target.value);
+  else event.target.value = activeDate;
+});
+
+window.addEventListener("hashchange", route);
+window.addEventListener("storage", (event) => {
+  if (event.key !== storageKey && event.key !== null) return;
+  try {
+    state = readState();
+    render();
+  } catch {
+    announce("Coreloop could not read the latest browser data.");
+  }
+});
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && dayKey() !== lastToday) route();
+});
+setInterval(() => {
+  if (dayKey() !== lastToday) route();
+}, 30000);
+
+for (const node of document.querySelectorAll("[data-icon]")) node.innerHTML = icon(node.dataset.icon);
+route();
+if (loadFailed) announce("Coreloop could not read your browser data.");
+
+</script>
+</body>
+</html>
